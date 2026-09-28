@@ -1,6 +1,6 @@
 # 33. Search In Rotated Shorted Array 
 
-nums = [1,2,3,4,5,7,8,9]
+nums = [1,2,3,4,5,6,7,8,9]
 target = 6
 for i in range(0, len(nums)):
     if nums[i] == target:
@@ -15,7 +15,7 @@ def find(num,target):
     for i in num:
        if i == target:
         return True
-    return False
+    return False                                            
 while(find(nums,original)):
     original = original * 2
     find(nums,original)
@@ -176,3 +176,28 @@ for i in range(1,len(strs)):
         else:
             break
 print(temp)
+
+# 3014 minimum 
+
+word = "aaabbbbccccddddeeeffssttnnmmlljjzzwwf"
+d ={}
+output = 0
+
+for i in word:
+    if i in d:
+        d[i] += 1
+    else:
+        d[i] = 1
+
+for i in d.values():
+    count = 1
+    if count <= 8:
+        output = output + i*1
+    elif count <= 16:
+        output = output + i*2
+    elif count <= 24:
+        output = output + i*3
+    else:
+        output = output + i*4
+print(output)
+
